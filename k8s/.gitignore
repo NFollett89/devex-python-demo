@@ -1,0 +1,3 @@
+# Ignore personal/local Minikube config
+minikube.env
+
