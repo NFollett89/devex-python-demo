@@ -23,10 +23,13 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_NO_CACHE_DIR=1
 
 # Version semantics:
-# - APP_VERSION is the *deployed artifact* identifier (image tag / commit / build id).
-# - The /version endpoint prefers APP_VERSION, falling back to app/version.py for local dev.
-# - This default ensures the env var always exists; override at runtime via manifest.
-ENV APP_VERSION=unknown
+# - app_version comes from app/version.py (code’s canonical version).
+# - runtime_version identifies the running artifact set at deploy time.
+# - commit is the git SHA of the source used to build this image.
+ARG BUILD_COMMIT=
+ARG IMAGE_TAG=unknown
+ENV GIT_COMMIT=${BUILD_COMMIT}
+ENV RUNTIME_VERSION=${IMAGE_TAG}
 
 # Use the venv from builder
 ENV PATH="/opt/venv/bin:${PATH}"
@@ -47,4 +50,3 @@ EXPOSE 8000
 
 # Start the API
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
-

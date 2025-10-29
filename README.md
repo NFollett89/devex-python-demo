@@ -27,12 +27,20 @@ $ make
 Targets:
   help              List available targets with concise descriptions
   verify            Verify local prerequisite: Docker
+  test              Run Python unit tests using pytest inside a temporary container
   build             Build a local container image tagged candidate-<hash>
-  local             Run the container locally with Docker (maps :$(PORT) → container :$(PORT))
+  local             Run the container locally (maps :$(PORT) → container :$(PORT)); override with TAG=<tag>
+  stop              Stop the local container (if running)
+  logs              Tail logs from the local container
+  which             Print the default local tag (candidate-<hash>)
 
 # Check if your local environment is ready
 $ make verify
 ✓ Docker detected: Docker version 28.5.1, build e180ab8
+
+# Run pytest
+$ make test
+...
 
 # Create a local Docker image named candidate-<git-hash>
 $ make build
@@ -42,7 +50,7 @@ docker build -t docker.io/nfollett89/devex-python-demo:candidate-3e7130d .
 ...
 
 # Docker run an image version locally
-$ make local candidate-3e7130d
+$ make local TAG=candidate-3e7130d
 ...
 ```
 
