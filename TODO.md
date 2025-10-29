@@ -5,8 +5,8 @@
 - [x] Makefile as the DevEx entrypoint, simpler than a full-blown CLI for early stages
 - [x] Dockerfile
 - [x] Test App and Makefile
-- [ ] Add Minikube via Terraform
-- [ ] Clone a fresh repo copy and dogfood the README.md
+- [x] Add Minikube
+- [x] Clone a fresh repo copy and dogfood the README.md
 
 ## Stretch Goals
 - [ ] GitHub Action for linting
