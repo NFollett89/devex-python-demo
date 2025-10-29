@@ -37,6 +37,7 @@ Targets:
 # Check if your local environment is ready
 $ make verify
 ✓ Docker detected: Docker version 28.5.1, build e180ab8
+✓ Minikube detected: minikube version: v1.37.0
 
 # Run pytest
 $ make test

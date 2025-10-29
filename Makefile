@@ -35,6 +35,13 @@ verify: ## Verify local prerequisite: Docker
 	  echo "✗ Docker not found. Install Docker Desktop or Docker Engine."; exit 1; \
 	else \
 	  echo "✓ Docker detected: $$(docker --version)"; \
+	fi; \
+	if ! command -v minikube >/dev/null 2>&1; then \
+	  echo "✗ Minikube not found."; \
+	  echo "  Installation guide: https://minikube.sigs.k8s.io/docs/start"; \
+	  exit 1; \
+	else \
+	  echo "✓ Minikube detected: $$(minikube version | head -n1)"; \
 	fi
 
 # -------------------------------
