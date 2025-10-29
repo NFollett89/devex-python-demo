@@ -4,6 +4,7 @@ Simple DevEx/Ops demo for an even simpler Python app
 ## 📄 Genearl Notes
 - I usually include some commentary & context on my projects, why it exists, and how it adds value
 - Generally I believe that repositories should be self-documented, meaning the essentials can be found in the `README.md` directly, or at minimum a link to the canonical docs hub. Users should be able to clone and get moving with minimal context switching from the repo, _ideally_.
+- I'm not totally sure what was expected on the Terraform side -- It's not needed for Minikube. If the wording was to suggest deploying to k8s with Terraform, that's generally an anti-pattern because Terraform remote state and Kubernetes etcd state will fight one another.
 
 ## 💡 Re: Makefile
 - Until complexity requires it, I like to use a Makefile because it takes care of a lot of boilerplate functionality. They naturally fit into CI/CD pipelines and allow operators and developers to locally recreate steps
