@@ -25,7 +25,7 @@ Information on [Virtual Environments](https://docs.python.org/3/library/venv.htm
 ### 🛠️ Makefile Workflow
 [GNU Make](https://www.gnu.org/software/make/manual/make.html) is a feature-rich shell utility that can provide CLI functionality. 
 
-```bash
+```
 # Get the Help message, or `make help`
 $ make
 
