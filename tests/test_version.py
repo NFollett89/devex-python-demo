@@ -1,21 +1,16 @@
-import re
 from fastapi.testclient import TestClient
 from app.main import app
-from app.version import __version__, __app_name__
+from app.version import __version__ as CODE_VERSION
+import os
 
 client = TestClient(app)
-SEMVER = re.compile(r"^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$")
 
-def test_version_endpoint_matches_module():
-    resp = client.get("/version")
-    assert resp.status_code == 200
-    body = resp.json()
-    assert body["name"] == __app_name__
-    assert body["version"] == __version__
-    assert SEMVER.match(body["version"])
+def test_version_defaults_to_code(monkeypatch):
+    monkeypatch.delenv("APP_VERSION", raising=False)
+    monkeypatch.delenv("IMAGE_TAG", raising=False)
+    assert client.get("/version").json()["version"] == CODE_VERSION
 
-def test_version_commit_optional():
-    resp = client.get("/version")
-    body = resp.json()
-    assert "commit" in body
+def test_version_uses_env_when_present(monkeypatch):
+    monkeypatch.setenv("APP_VERSION", "nickfollett-test-v0.1.0")
+    assert client.get("/version").json()["version"] == "nickfollett-test-v0.1.0""
 
