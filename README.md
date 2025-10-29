@@ -1,10 +1,15 @@
 # 🐍 devex-python-demo
 Simple DevEx/Ops demo for an even simpler Python app
 
-## 📄 Notes
-- Let's pretend I've left some really useful commentary & context on this project, why it exists, and how it adds value
+## 📄 Genearl Notes
+- I usually include some commentary & context on my projects, why it exists, and how it adds value
 - Generally I believe that repositories should be self-documented, meaning the essentials can be found in the `README.md` directly, or at minimum a link to the canonical docs hub. Users should be able to clone and get moving with minimal context switching from the repo, _ideally_.
-- I just spent 20 minutes with a maintenance person who had to come do a code inspection (faucets, toilets, HVAC, etc.) and now I have a scheduled call to make, so this is going on pause ⏸️  
+
+## 💡 Re: Makefile
+- Until complexity requires it, I like to use a Makefile because it takes care of a lot of boilerplate functionality. They naturally fit into CI/CD pipelines and allow operators and developers to locally recreate steps
+- One disadvantage of Makefile is it may not be commonly known by maintainers, but is easy enough to pick up. Still, the user experience for developers using it should be smooth
+- I tried to order the Makefile targets top-to-bottom in a linear sequence that follows logically
+- Originally I had some stretch goals I wanted to include in the repo, in part to demonstrate extensibility, but the Makefile grew as I was building and testing this myself -- In other words, I spent the time on improving my own quality of life in this repo before adding more features
 
 ## 🚀 Making Contributions
 
