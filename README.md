@@ -25,14 +25,18 @@ Information on [Virtual Environments](https://docs.python.org/3/library/venv.htm
 $ make
 
 Targets:
-  help              List available targets with concise descriptions
-  verify            Verify local prerequisite: Docker
-  test              Run Python unit tests using pytest inside a temporary container
+  verify            Verify local prerequisites: Docker, Minikube
+  test              Run unit tests in a clean container
   build             Build a local container image tagged candidate-<hash>
+  cluster           Create/start Minikube cluster defined in k8s/minikube.env
+  cluster-down      Delete Minikube cluster
+  minikube          Deploy the given TAG (or default) to Minikube (headless)
+  forward           Port-forward to the app (Docker: already mapped; Minikube: forwards svc/$(APP) to localhost:$(PORT))
   local             Run the container locally (maps :$(PORT) → container :$(PORT)); override with TAG=<tag>
-  stop              Stop the local container (if running)
-  logs              Tail logs from the local container
+  stop              Stop local container (Docker) or delete app from Minikube
+  logs              Tail logs from the local container or Minikube pod
   which             Print the default local tag (candidate-<hash>)
+  help              List available targets with concise descriptions
 
 # Check if your local environment is ready
 $ make verify
@@ -43,16 +47,7 @@ $ make verify
 $ make test
 ...
 
-# Create a local Docker image named candidate-<git-hash>
-$ make build
-Building image: docker.io/nfollett89/devex-python-demo:candidate-3e7130d
-docker build -t docker.io/nfollett89/devex-python-demo:candidate-3e7130d .
-[+] Building 19.9s (13/13) FINISHED                                                       docker:desktop-linux
-...
-
-# Docker run an image version locally
-$ make local TAG=candidate-3e7130d
-...
+# and so on
 ```
 
 ### ⚠️ Barebones, manual build and test
