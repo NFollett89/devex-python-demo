@@ -4,9 +4,8 @@
 - [x] Python app
 - [x] Makefile as the DevEx entrypoint, simpler than a full-blown CLI for early stages
 - [x] Dockerfile
-- [ ] Test App and Makefile
-- [ ] Add Minikube
-- [ ] Update README.md
+- [x] Test App and Makefile
+- [ ] Add Minikube via Terraform
 - [ ] Clone a fresh repo copy and dogfood the README.md
 
 ## Stretch Goals
